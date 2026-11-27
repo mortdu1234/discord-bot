@@ -4,7 +4,6 @@ import asyncio
 import discord
 from discord.ext import commands
 
-import config
 from core.utils import error_embed, format_name_grid, safe_delete
 from services import minecraft
 from services.pterodactyl import PterodactylError, address_from_attributes, format_state
@@ -41,7 +40,6 @@ class Servers(commands.Cog):
             name, identifier = attr["name"], attr["identifier"]
             state = await self.ptero.get_state(identifier)
             running = state == "running"
-            ip = config.SERVER_IPS.get(name.lower(), "Non configurée")
 
             mc, version = None, "—"
             if running:
@@ -67,7 +65,6 @@ class Servers(commands.Cog):
                 wl_text = format_name_grid(whitelist)
 
             embed = discord.Embed(title=name, description=f"**État :** {format_state(state)}")
-            embed.add_field(name="🌐 IP", value=f"`{ip}`", inline=True)
             embed.add_field(name="⏱️ Latence", value=latency_text, inline=True)
             embed.add_field(name="🛠️ Version", value=version, inline=True)
             embed.add_field(name=f"👥 En ligne {player_count}", value=online_text, inline=False)
@@ -109,8 +106,7 @@ class Servers(commands.Cog):
             mc = await minecraft.ping(*address) if address else None
             players = mc.player_count if mc else "?/?"
 
-        ip = config.SERVER_IPS.get(attr["name"].lower(), "Non configurée")
-        return attr["name"], f"IP: `{ip}`\n{format_state(state)}\n{version}\nJoueurs: {players}"
+        return attr["name"], f"{format_state(state)}\n{version}\nJoueurs: {players}"
 
     @staticmethod
     async def _none():
