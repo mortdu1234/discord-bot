@@ -39,6 +39,14 @@ ROLE_SERVER_CHOICES = [
     {"name": "HelperAdmin", "description": "Joueur pour aider au developpement du bot et la gestion des serveurs"},
 ]
 
+MC_HOSTNAMES = {
+    "StonksVille": "stonksVille.denis-robert.fr",
+    "StonksMod": "stonksMod.denis-robert.fr",
+    "minigames": "minigames.denis-robert.fr",
+    "McNoel": "mcNoel.denis-robert.fr",
+}
+MC_ROUTER_PORT = 25565
+
 
 def missing_settings() -> list[str]:
     """Liste les variables obligatoires non renseignées."""

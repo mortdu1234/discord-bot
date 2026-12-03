@@ -1,10 +1,22 @@
-"""Ping d'un serveur Minecraft Java via mcstatus."""
+"""Ping d'un serveur Minecraft Java via mcstatus (en passant par MC-router)."""
 import logging
 from dataclasses import dataclass
 
 from mcstatus import JavaServer
 
+import config
+from services.pterodactyl import address_from_attributes
+
 log = logging.getLogger(__name__)
+
+# Clés en minuscules : la casse du nom dans le panel n'a pas d'importance
+_HOSTS = {k.lower(): v for k, v in config.MC_HOSTNAMES.items()}
+
+
+def address_for(attr: dict) -> tuple[str, int] | None:
+    """Adresse à pinger : le hostname MC-router si connu, sinon l'allocation Pterodactyl."""
+    host = _HOSTS.get(attr["name"].lower())
+    return (host, config.MC_ROUTER_PORT) if host else address_from_attributes(attr)
 
 
 @dataclass

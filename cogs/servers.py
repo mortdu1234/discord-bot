@@ -6,7 +6,7 @@ from discord.ext import commands
 
 from core.utils import error_embed, format_name_grid, safe_delete
 from services import minecraft
-from services.pterodactyl import PterodactylError, address_from_attributes, format_state
+from services.pterodactyl import PterodactylError, format_state
 from ui.server_control import ServerControlView
 
 
@@ -43,7 +43,7 @@ class Servers(commands.Cog):
 
             mc, version = None, "—"
             if running:
-                address = address_from_attributes(attr)
+                address = minecraft.address_for(attr)
                 mc, version = await asyncio.gather(
                     minecraft.ping(*address) if address else self._none(),
                     self.ptero.get_version(identifier),
@@ -102,7 +102,7 @@ class Servers(commands.Cog):
 
         players = "—"
         if state == "running":
-            address = address_from_attributes(attr)
+            address = minecraft.address_for(attr)
             mc = await minecraft.ping(*address) if address else None
             players = mc.player_count if mc else "?/?"
 
