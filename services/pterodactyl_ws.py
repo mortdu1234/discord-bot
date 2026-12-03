@@ -23,8 +23,7 @@ RECONNECT_MAX = 120  # plafond du délai (il double à chaque échec consécutif
 _ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 # Vanilla / Forge / Paper : "[12:00:00] [Server thread/INFO]: Steve joined the game"
 # Le "]: " collé au pseudo exclut les messages de chat ("<Bob> Steve joined the game").
-_JOIN = re.compile(r"\]: ([A-Za-z0-9_.]{1,32}) joined the game$")
-
+_JOIN = re.compile(r"\]: (?:System chat: )?([A-Za-z0-9_.]{1,32}) joined the game$")
 
 class ServerWatcher:
     def __init__(
