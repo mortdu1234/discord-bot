@@ -92,6 +92,8 @@ class ServerWatcher:
             await self._call(self._on_status, args[0])
         elif event == "console output" and args:
             line = _ANSI.sub("", str(args[0])).strip()
+            if "join" in line.lower() or "logged in" in line.lower():
+                log.info("DEBUG ligne: %r", line)
             match = _JOIN.search(line)
             if match:
                 await self._call(self._on_join, match.group(1))
