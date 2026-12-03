@@ -85,8 +85,11 @@ class ServerWatcher:
 
     # ─── Évènements ──────────────────────────────────────────────────────────
     async def _handle(self, ws: aiohttp.ClientWebSocketResponse, payload: dict) -> None:
+
         event = payload.get("event")
         args = payload.get("args") or []
+        if event != "stats":  # "stats" arrive chaque seconde, on le masque
+            log.info("DEBUG event=%s args=%r", event, str(args)[:200])
 
         if event == "status" and args:
             await self._call(self._on_status, args[0])
